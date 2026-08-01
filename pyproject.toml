@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amaran-cli"
+version = "0.1.0"
+description = "Direct BLE mesh control of amaran lights — no desktop app required"
+requires-python = ">=3.10"
+dependencies = [
+    "bleak>=0.21",
+    "cryptography>=41",
+]
+
+[project.scripts]
+amaran = "amaran_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

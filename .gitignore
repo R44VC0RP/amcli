@@ -1,0 +1,8 @@
+# never commit these
+appcopy/
+reference/
+.venv/
+.pytest_cache/
+__pycache__/
+*.egg-info/
+lights.json
