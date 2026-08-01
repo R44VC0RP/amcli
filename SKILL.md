@@ -76,11 +76,10 @@ amaran lights                        # list configured lights (no BLE)
    ignores brightness but accepts CCT/on/off, report it to the user instead of
    retrying in a loop.
 
-## Linking this skill
+## Installing this skill
 
-Drop or symlink this file wherever your agent loads skills from, e.g.:
+Via the [skills.sh](https://skills.sh) CLI (auto-detects your agents):
 
 ```bash
-mkdir -p ~/.config/opencode/skills
-ln -s "$PWD" ~/.config/opencode/skills/amaran-lights   # dir containing SKILL.md
+npx skills add R44VC0RP/amcli        # add -g for a global install
 ```

@@ -12,6 +12,37 @@ cross-checked with the independently derived reference implementation
 [wesbos/amaran-BLE-control](https://github.com/wesbos/amaran-BLE-control)
 (cloned in `reference/`).
 
+## Install the agent skill (skills.sh)
+
+```bash
+npx skills add R44VC0RP/amcli
+```
+
+Uses the [skills.sh](https://skills.sh) ecosystem — installs `SKILL.md` into
+whatever agents you use (Claude Code, Codex, opencode, Cursor, …) so they know
+how to drive the CLI. Add `-g` for a global (all-projects) install.
+
+## Install the CLI
+
+The skill teaches agents the commands; the CLI itself is a Python package:
+
+```bash
+git clone https://github.com/R44VC0RP/amcli.git && cd amcli
+./install.sh        # venv + pip install + `amaran` into ~/.local/bin + key import
+```
+
+or manually:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e .
+ln -sf "$PWD/.venv/bin/amaran" ~/.local/bin/amaran
+amaran setup     # one-time: import mesh keys from the amaran Desktop DB
+```
+
+Requires macOS, python3, and git. The amaran Desktop app must have paired the
+lights at least once (its local DB holds the mesh keys) and must be quit while
+using the CLI.
+
 ## Usage
 
 ```bash
