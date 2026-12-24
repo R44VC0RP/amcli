@@ -337,7 +337,7 @@ class MeshController:
         #    the filter but never send the status reply, so a timeout here is
         #    fine — proceed regardless (verified against live lights).
         try:
-            await asyncio.wait_for(self._filter_status_event.wait(), timeout=1.5)
+            await asyncio.wait_for(self._filter_status_event.wait(), timeout=0.4)
         except asyncio.TimeoutError:
             log.info("no filter status reply (expected on amaran firmware) — continuing")
 
